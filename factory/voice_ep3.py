@@ -1,0 +1,36 @@
+import json, re, numpy as np, soundfile as sf
+from kokoro_onnx import Kokoro
+SR=24000
+k=Kokoro('/home/claude/tts/kokoro-v1.0.int8.onnx','/home/claude/tts/voices-v1.0.bin')
+LINES=[
+("GREY","Don't be afraid, Jack. You already signed the lease.",0.8,[]),
+("JACK","I never signed anything.",0.7,[]),
+("GREY","Page three. Read it.",0.6,[("paper",-0.1)]),
+("JACK","It says... tenants stay. Forever.",0.9,[]),
+("JACK","That is not a lease. That is a trap.",0.8,[]),
+("GREY","Everyone signs. Even Lily.",0.5,[]),
+("GREY","The house keeps what it loves.",1.0,[]),
+("NOVA","Jack. The power is coming back. Don't blink.",3.4,[("surge",0.5),("lights",2.2)]),
+("JACK","He's gone. Nova? Are you okay?",1.3,[]),
+("NOVAJ","I'm fine, Jack. I'm home.",1.9,[("stinger",0.15)]),
+]
+VOICE={"JACK":("am_michael",1.0),"NOVA":("af_nicole",0.9),"GREY":("am_adam",0.82),"NOVAJ":("am_michael",0.95)}
+def echo(x,delay=0.17,g=0.26):
+    d=int(delay*SR); y=np.concatenate([x,np.zeros(d*2)]); y[d:d+len(x)]+=x*g; y[2*d:2*d+len(x)]+=x*g*0.5; return y
+t=0.5; track=np.zeros(int(SR*90),dtype=np.float32); events=[]; sfx=[]
+for li,(spk,text,pause,fx) in enumerate(LINES):
+    v,sp=VOICE[spk]; sents=re.split(r'(?<!Mr\.)(?<=[A-Za-z][.?!])\s+',text); ls=t
+    for si,st in enumerate(sents):
+        s,_=k.create(st,voice=v,speed=sp,lang='en-us'); s=s.astype(np.float32)
+        if spk in("NOVA","NOVAJ"): s=echo(s).astype(np.float32)
+        a=int(t*SR); track[a:a+len(s)]+=s; dur=len(s)/SR
+        ed=t+(dur if spk not in("NOVA","NOVAJ") else dur-0.35)
+        events.append(dict(line=li,spk=spk,text=st,start=t,end=ed))
+        t+=dur+(0.12 if si<len(sents)-1 else 0)-(0.3 if spk in("NOVA","NOVAJ") else 0)
+    le=t
+    for n,off in fx: sfx.append(dict(name=n,t=le+off))
+    t=le+pause
+total=t+3.6; track=track[:int(total*SR)]; track/=max(1e-6,np.abs(track).max())/0.9
+sf.write('voice_ep3.wav',track,SR); json.dump(dict(events=events,sfx=sfx,total=total),open('timing_ep3.json','w'),indent=1)
+for e in events: print(f"L{e['line']} {e['start']:.2f}-{e['end']:.2f} {e['spk']}: {e['text']}")
+print(sfx,total)

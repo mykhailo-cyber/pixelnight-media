@@ -1,0 +1,22 @@
+[
+ {
+  "t": 8.558666666666667,
+  "what": "Grey pulls lease paper from coat",
+  "cause": "dialogue: Read it"
+ },
+ {
+  "t": 27.91066666666667,
+  "what": "Nova ring flickers (power surge)",
+  "cause": "sfx surge"
+ },
+ {
+  "t": 29.61066666666667,
+  "what": "Room+hall lights ON, ring blue, Grey vanishes",
+  "cause": "sfx lights (breaker click)"
+ },
+ {
+  "t": 30.31066666666667,
+  "what": "Jack lowers phone (flashlight stays on, pointing down)",
+  "cause": "dialogue: He is gone"
+ }
+]
