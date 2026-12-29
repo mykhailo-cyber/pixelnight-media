@@ -190,6 +190,50 @@ RB(boxPhone, 0.1, 0.014, 0.19, mat(0x16161c, 0.3, 0.5), 0, 0.007, 0, 0.005);
 const bpScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.085, 0.17), new THREE.MeshStandardMaterial({ color: 0x22242c, emissive: 0xb0e0ff, emissiveIntensity: 0 }));
 bpScreen.rotation.x = -Math.PI / 2; bpScreen.position.y = 0.0145; boxPhone.add(bpScreen);
 
+const revealRingMat = new THREE.MeshStandardMaterial({ color: 0xff3838, emissive: 0xff3838, emissiveIntensity: 2 });
+// ---------------------------------------------------------------- endless corridor + door numbers
+const plateTex = canvasTex(128, 128, (g, w, h) => { g.fillStyle = '#d8b04c'; g.fillRect(0, 0, w, h); g.strokeStyle = '#8a6a20'; g.lineWidth = 6; g.strokeRect(4, 4, w - 8, h - 8); g.fillStyle = '#1a1408'; g.font = 'bold 92px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('7', w / 2, h / 2 + 6); });
+plateTex.wrapS = plateTex.wrapT = THREE.ClampToEdgeWrapping;
+const plateMat = mat(0xffffff, 0.35, 0.6, { map: plateTex });
+function addPlate(x, z, sg) { const p = new THREE.Mesh(new THREE.PlaneGeometry(0.17, 0.17), plateMat); p.position.set(x + 0.03 * sg, 1.62, z); p.rotation.y = sg > 0 ? Math.PI / 2 : -Math.PI / 2; set.add(p); }
+for (const [x, z, sg] of [[-1.19, 3.6, 1], [1.19, 4.6, -1], [-1.19, 1.3, 1]]) addPlate(x, z, sg);
+{
+  const CZ0 = -70, CZ1 = -3.0, CL = CZ1 - CZ0, CC = (CZ0 + CZ1) / 2;
+  const ct = carpetTex.clone(); ct.needsUpdate = true; ct.repeat.set(1, 32);
+  const hw = hallWallTex.clone(); hw.needsUpdate = true; hw.repeat.set(38, 1.6);
+  const hwm = mat(0xffffff, 0.9, 0, { map: hw });
+  BX(set, 2.4, 0.1, CL, mat(0xffffff, 1, 0, { map: ct }), 0, -0.05, CC);
+  BX(set, 0.2, 2.8, CL, hwm, -1.3, 1.4, CC); BX(set, 0.2, 2.8, CL, hwm, 1.3, 1.4, CC);
+  BX(set, 2.8, 0.2, CL, mat(0x938a8c, 1), 0, 2.8, CC);
+  for (const sx of [-1.19, 1.19]) { BX(set, 0.04, 0.9, CL, mat(0x4a2a34, 0.8), sx, 0.45, CC); BX(set, 0.06, 0.05, CL, mat(0xb8964f, 0.4, 0.6), sx, 0.92, CC); }
+  const doorM = mat(0x4a3228, 0.7), knobM = mat(0xd8c890, 0.3, 0.8);
+  let side = 1;
+  for (let z = -0.5; z > -68; z -= 3.2) { const x = side > 0 ? -1.19 : 1.19; BX(set, 0.05, 2.1, 0.9, doorM, x, 1.05, z); BX(set, 0.03, 0.12, 0.12, knobM, x + 0.04 * side, 1.0, z + 0.3); addPlate(x, z, side); side = -side; }
+  for (let z = -2.5; z > -68; z -= 5) BX(set, 0.5, 0.05, 0.3, hallLampMat, 0, 2.68, z);
+}
+// the corridor loops: an apartment doorway appears behind Jack (ep4 reveal)
+const reveal = new THREE.Group(); reveal.visible = false; scene.add(reveal);
+{
+  const RZ = -10.8, em = mat(0x68424c, 0.9), tr = mat(0x3c2c28, 0.6);
+  BX(reveal, 0.8, 2.8, 0.2, em, -0.9, 1.4, RZ); BX(reveal, 0.8, 2.8, 0.2, em, 0.9, 1.4, RZ); BX(reveal, 1.0, 0.7, 0.2, em, 0, 2.45, RZ);
+  BX(reveal, 2.4, 2.8, 0.2, em, -1.7, 1.4, RZ); BX(reveal, 2.4, 2.8, 0.2, em, 1.7, 1.4, RZ);
+  for (const x of [-0.47, 0.47]) BX(reveal, 0.06, 2.1, 0.26, tr, x, 1.05, RZ); BX(reveal, 1.0, 0.06, 0.26, tr, 0, 2.1, RZ);
+  const hinge = new THREE.Group(); hinge.position.set(-0.45, 0, RZ); hinge.rotation.y = -1.65; reveal.add(hinge);
+  RB(hinge, 0.9, 2.1, 0.06, mat(0x4c3630, 0.6), 0.45, 1.05, 0, 0.01); const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.14, 0.16), plateMat); pl.position.set(0.45, 1.65, -0.035); pl.rotation.y = Math.PI; hinge.add(pl);
+  // the lit room behind the doorway
+  BX(reveal, 5.4, 0.1, 6, mat(0xffffff, 0.45, 0, { map: woodTex }), 0, -0.05, RZ + 3.2);
+  BX(reveal, 5.4, 2.9, 0.2, mat(0xffffff, 0.92, 0, { map: wallTex }), 0, 1.45, RZ + 6.3);
+  BX(reveal, 0.2, 2.9, 6, mat(0xffffff, 0.92, 0, { map: wallTex }), -2.7, 1.45, RZ + 3.2); BX(reveal, 0.2, 2.9, 6, mat(0xffffff, 0.92, 0, { map: wallTex }), 2.7, 1.45, RZ + 3.2);
+  BX(reveal, 5.4, 0.2, 6, mat(0x78788c, 1), 0, 2.95, RZ + 3.2);
+  RB(reveal, 0.8, 0.05, 0.8, wood, 0, 0.74, RZ + 3.0, 0.015);
+  const sp = new THREE.Group(); sp.position.set(0, 0.765, RZ + 3.0); sp.scale.setScalar(2.2); reveal.add(sp);
+  const b = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.08, 0.22, 32), mat(0x30323f, 0.55, 0.25, { map: stripeTex })); b.position.y = 0.11; sp.add(b);
+  const r = new THREE.Mesh(new THREE.CylinderGeometry(0.0795, 0.0795, 0.016, 40, 1, true), revealRingMat); r.position.y = 0.205; sp.add(r);
+  const rl = new THREE.PointLight(0xff3838, 0, 6, 1.6); rl.position.set(0, 1.3, RZ + 2.7); reveal.add(rl); reveal.userData.rl = rl;
+  const cl = new THREE.PointLight(0xffe2b0, 14, 12, 1.5); cl.position.set(0, 2.5, RZ + 3.2); reveal.add(cl);
+}
+const hallFollow = new THREE.PointLight(0xffc88a, 0, 7, 1.6); scene.add(hallFollow);
+
 // ---------------------------------------------------------------- outside city
 const city = new THREE.Group(); scene.add(city);
 const cityBase = new THREE.MeshBasicMaterial({ color: 0x0e1230 });
@@ -384,10 +428,16 @@ const FX = new ShaderPass({
 comp.addPass(FX);
 
 // ---------------------------------------------------------------- scene direction
+function keyedLin(keys, t, field, dflt = 0) {
+  let a = null, b = null;
+  for (const k of keys) { if (k[field] === undefined) continue; if (k.t <= t) a = k; else { b = k; break; } }
+  if (!a && !b) return dflt; if (!a) return b[field]; if (!b) return a[field];
+  const u = (t - a.t) / (b.t - a.t); return a[field] + (b[field] - a[field]) * u;
+}
 function actorState(track, t, extra = {}) {
-  const k = track.keys;
+  const k = track.keys; const kx = track.linXZ ? keyedLin : keyed;
   return {
-    t, x: keyed(k, t, 'x'), z: keyed(k, t, 'z'), yaw: keyed(k, t, 'yaw'), walk: keyed(k, t, 'walk'),
+    t, x: kx(k, t, 'x'), z: kx(k, t, 'z'), yaw: keyed(k, t, 'yaw'), walk: keyed(k, t, 'walk'),
     walkamp: keyed(k, t, 'walkamp'), hy: keyed(k, t, 'hy'), hp: keyed(k, t, 'hp'), look: keyed(k, t, 'look'),
     carry: !!stepKey(k, t, 'carry', false), phone: !!stepKey(k, t, 'phone', false), phoneAmt: k.some(q => q.phoneAmt !== undefined) ? keyed(k, t, 'phoneAmt') : undefined, armOut: keyed(k, t, 'armOut', 0),
     expr: stepKey(k, t, 'expr', 'neutral'), ...extra
@@ -437,7 +487,7 @@ function updateSubs(t) {
 // ---------------------------------------------------------------- frame
 window.frame = (t) => {
   const spk = speakerAt(t), env = envAt(t);
-  const jp = actorState(EP.jack, t, { walk: keyed(EP.jack.keys, t, 'walk'), blink: ((Math.floor(t * 9.7)) % 41 === 0), mouth: spk === 'JACK' ? env : 0 });
+  const jp = actorState(EP.jack, t, { walk: EP.jack.cadence ? t * EP.jack.cadence : keyed(EP.jack.keys, t, 'walk'), blink: ((Math.floor(t * 9.7)) % 41 === 0), mouth: spk === 'JACK' ? env : 0 });
   J = jp; poseHuman(jack, jp);
   const gv = EP.grey && t >= EP.grey.from && t < (EP.grey.until ?? 1e9);
   grey.g.visible = !!gv; paper.visible = false;
@@ -459,13 +509,16 @@ window.frame = (t) => {
   // lights
   const hl = keyed(EP.hall, t, 'v', 0.2); const flk = (stepKey(EP.hall, t, 'flicker', 0) && (Math.floor(t * 11) % 5 === 0)) ? 0.3 : 1;
   hallLight.intensity = 24 * hl * flk; hallLight2.intensity = 12 * hl * flk;
-  hallLampMat.emissiveIntensity = 0.1 + 2.4 * hl * flk;
+  hallLampMat.emissiveIntensity = 0.1 + 1.1 * hl * flk;
   // buzzing phone in box
   const on = (EP.buzz || []).some(([a, b]) => t >= a && t < b && Math.floor((t - a) * 7) % 2 === 0);
   bpScreen.material.emissiveIntensity = on ? 2.6 : 0; boxLight.intensity = on ? 2.4 : 0;
   boxPhone.position.x = -2.0 + (on ? Math.sin(t * 90) * 0.002 : 0);
   lapScreen.material.emissiveIntensity = 0.25;
   const cv = stepKey(EP.ceil, t, 'v', 0); ceilLight.intensity = 7 * cv; ceilFix.material.emissiveIntensity = 0.05 + 3 * cv;
+  reveal.visible = EP.reveal !== undefined && t >= EP.reveal;
+  if (reveal.visible) { revealRingMat.color.copy(col); revealRingMat.emissive.copy(col); revealRingMat.emissiveIntensity = ringMat.emissiveIntensity; reveal.userData.rl.color.copy(col); reveal.userData.rl.intensity = 5 * lvl; }
+  hallFollow.position.set(jp.x, 2.3, jp.z); hallFollow.intensity = 10 * hl * flk * ss((7.8 - jp.z) / 1.2);
   updateRain(t); updateDust(t); setCamera(t);
   // fades
   let f = 1; if (t < 0.5) f = t / 0.5; const fo = EP.fadeOut || (DUR - 3.2); if (t > fo) f *= Math.max(0, 1 - (t - fo) / 0.7);

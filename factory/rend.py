@@ -6,7 +6,7 @@ args=['--no-sandbox','--use-angle=swiftshader','--use-gl=angle','--enable-unsafe
 with sync_playwright() as p:
     br=p.chromium.launch(channel='chrome',args=args)
     pg=br.new_page(viewport={'width':int(1080*float(scale)),'height':int(1920*float(scale))})
-    pg.goto(f'http://localhost:8123/engine.html?scale={scale}&ep=ep3.json')
+    pg.goto(f'http://localhost:8123/engine.html?scale={scale}&ep=ep4.json')
     pg.wait_for_function('window.ready===true',timeout=120000)
     for i in range(a,b):
         pg.evaluate(f'window.frame({i/30})'); pg.screenshot(path=f'{out}/f{i:05d}.jpg',type='jpeg',quality=93)
