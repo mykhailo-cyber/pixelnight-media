@@ -1,0 +1,37 @@
+[
+ {
+  "t": 10.649,
+  "what": "Jack walks to the box by the door",
+  "cause": "Nova: Look at the box by the door"
+ },
+ {
+  "t": 15.131,
+  "what": "Box flaps open, cassettes + note become visible",
+  "cause": "sfx rip + Nova: Open it"
+ },
+ {
+  "t": 18.795,
+  "what": "Jack lifts note from box (left hand); phone+flashlight stay in right hand",
+  "cause": "Jack: And a note (+ paper sfx)"
+ },
+ {
+  "t": 17.971,
+  "what": "Jack turns toward Nova (reaching for the note)",
+  "cause": "Jack: And a note"
+ },
+ {
+  "t": 24.869,
+  "what": "Nova ring red -> yellow (nervous)",
+  "cause": "Nova: Turn it over"
+ },
+ {
+  "t": 25.996,
+  "what": "Note flips to show the back",
+  "cause": "Nova: Turn it over (line end)"
+ },
+ {
+  "t": 33.809,
+  "what": "Nova ring yellow -> red",
+  "cause": "stinger + Nova: Look at me"
+ }
+]

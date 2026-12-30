@@ -353,6 +353,8 @@ function poseHuman(h, p) {
     const pa = (p.phoneAmt !== undefined ? p.phoneAmt : (p.phone ? 1 : 0));
     if (i === 1 && pa > 0) { sx += (-1.45 + Math.sin(t * 1.1) * 0.03 - sx) * pa; ex += (-0.95 - ex) * pa; sz += (-0.2 - sz) * pa; }
     const ao = p.armOut || 0;
+    const aL = p.armOutL || 0;
+    if (i === 0 && aL > 0) { sx += (-0.95 - sx) * aL; ex += (-0.4 - ex) * aL; sz += (-0.12 - sz) * aL; }
     if (i === 1 && ao > 0) { sx += (-0.95 - sx) * ao; ex += (-0.4 - ex) * ao; sz += (0.12 - sz) * ao; }
     a.sh.rotation.set(sx, 0, sz); a.el.rotation.x = ex;
   }
@@ -392,6 +394,53 @@ phoneG.add(flash); flash.position.set(0, 0, 0.08); const flashT = new THREE.Obje
 const cone = new THREE.Mesh(new THREE.ConeGeometry(1.1, 4, 32, 1, true), new THREE.MeshBasicMaterial({ color: 0xcfe0ff, transparent: true, opacity: 0.025, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
 cone.rotation.x = Math.PI / 2; cone.position.set(0, -0.08, 2.1); phoneG.add(cone);
 cone.rotation.x = -Math.PI / 2; cone.position.z = 2.05;
+
+// ---------------------------------------------------------------- ep5 props: Lily's box (only when EP.lily is set)
+const LILY = EP.lily; const lilyG = new THREE.Group(); lilyG.visible = false; set.add(lilyG);
+const lilyFlaps = [], lilyItems = new THREE.Group(); lilyItems.visible = false; lilyG.add(lilyItems);
+const noteH = new THREE.Group(); noteH.visible = false; scene.add(noteH);
+let noteBox = null;
+if (LILY) {
+  const labelTex = canvasTex(256, 128, (g, w, h) => { g.fillStyle = '#efe4bc'; g.fillRect(0, 0, w, h); g.strokeStyle = '#8a6a3a'; g.lineWidth = 5; g.strokeRect(5, 5, w - 10, h - 10); g.fillStyle = '#2a1c14'; g.font = 'bold 76px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('LILY', w / 2, h / 2 + 4); });
+  labelTex.wrapS = labelTex.wrapT = THREE.ClampToEdgeWrapping;
+  const lab = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.13), mat(0xffffff, 0.8, 0, { map: labelTex })); lab.position.set(-1.3, 0.15, 8.256); lilyG.add(lab);
+  const lab2 = lab.clone(); lab2.position.set(-1.3, 0.15, 7.744); lab2.rotation.y = Math.PI; lilyG.add(lab2);
+  // dark opening
+  BX(lilyG, 0.44, 0.006, 0.44, mat(0x20150e, 1), -1.3, 0.303, 8.0);
+  const flapM = mat(0xa07646, 0.85);
+  for (const sg of [-1, 1]) { const p = new THREE.Group(); p.position.set(-1.3 + sg * 0.25, 0.308, 8.0); lilyG.add(p); BX(p, 0.25, 0.008, 0.5, flapM, -sg * 0.125, 0, 0, true); lilyFlaps.push({ p, sg }); }
+  // cassettes
+  const casM = mat(0x1c1c24, 0.45, 0.2);
+  const labCol = [0xe8d070, 0xd05a4a, 0x7ab0d8, 0xe8d070, 0xc8c8c8, 0xd05a4a];
+  for (let i = 0; i < 6; i++) {
+    const row = i % 2, col = Math.floor(i / 2); const c = new THREE.Group();
+    c.position.set(-1.42 + col * 0.12 + row * 0.03, 0.32 + 0.02, 7.93 + row * 0.075); c.rotation.set(-0.42, (rnd(i + 3) - 0.5) * 0.35, (rnd(i + 8) - 0.5) * 0.12);
+    BX(c, 0.1, 0.065, 0.016, casM, 0, 0, 0, true); BX(c, 0.07, 0.03, 0.0175, mat(labCol[i], 0.8), 0, 0.012, 0.0005); BX(c, 0.05, 0.016, 0.018, mat(0x2a2a30, 0.5), 0, -0.018, 0.0005);
+    lilyItems.add(c);
+  }
+  // note lying on the cassettes (until Jack picks it up)
+  noteBox = BX(lilyItems, 0.15, 0.003, 0.2, mat(0xf2ead2, 0.9), -1.3, 0.312, 8.13);
+  // held note: two faces
+  const noteTex = (lines, col) => canvasTex(256, 340, (g, w, h) => { g.fillStyle = '#f2ead2'; g.fillRect(0, 0, w, h); for (let i = 0; i < 400; i++) { g.fillStyle = `rgba(120,90,40,${rnd(i) * 0.05})`; g.fillRect(rnd(i + 1) * w, rnd(i + 2) * h, 3, 3); } g.fillStyle = col; g.font = 'bold 50px "Comic Sans MS", cursive, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; lines.forEach((l, k) => g.fillText(l, w / 2 + (k % 2 ? 6 : -4), h / 2 + (k - (lines.length - 1) / 2) * 76)); });
+  const t1 = noteTex(['NOVA', 'IS ME.', 'OR NOT', 'ME?'], '#2b2118'), t2 = noteTex(["DON'T LET", 'HER TALK', 'TO YOU.'], '#a01818');
+  for (const t of [t1, t2]) t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
+  const f = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.32), new THREE.MeshStandardMaterial({ map: t1, roughness: 0.9, emissive: 0xffffff, emissiveMap: t1, emissiveIntensity: 0.08 })); f.position.z = 0.004; noteH.add(f);
+  const b = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.32), new THREE.MeshStandardMaterial({ map: t2, roughness: 0.9, emissive: 0xffffff, emissiveMap: t2, emissiveIntensity: 0.08 })); b.position.z = -0.004; b.rotation.y = Math.PI; noteH.add(b);
+}
+function updateLily(t) {
+  if (!LILY) return;
+  lilyG.visible = true;
+  const o = ss((t - LILY.open) / 0.4); lilyFlaps.forEach(f => f.p.rotation.z = f.sg * 2.2 * o);
+  lilyItems.visible = t >= LILY.open;
+  const held = t >= LILY.grab;
+  if (noteBox) noteBox.visible = !held;
+  noteH.visible = held;
+  if (held) {
+    jack.g.updateMatrixWorld(true); const v = new THREE.Vector3(); jack.arms[0].hand.getWorldPosition(v);
+    noteH.position.set(v.x + Math.sin(J.yaw) * 0.2, v.y + 0.1, v.z + Math.cos(J.yaw) * 0.2);
+    const fl = ss((t - LILY.flip) / 0.35); noteH.rotation.set(0, J.yaw + Math.PI * fl, 0);
+  }
+}
 
 // ---------------------------------------------------------------- lights
 scene.add(new THREE.HemisphereLight(0x6a6a9a, 0x3a2a24, 0.5));
@@ -439,7 +488,7 @@ function actorState(track, t, extra = {}) {
   return {
     t, x: kx(k, t, 'x'), z: kx(k, t, 'z'), yaw: keyed(k, t, 'yaw'), walk: keyed(k, t, 'walk'),
     walkamp: keyed(k, t, 'walkamp'), hy: keyed(k, t, 'hy'), hp: keyed(k, t, 'hp'), look: keyed(k, t, 'look'),
-    carry: !!stepKey(k, t, 'carry', false), phone: !!stepKey(k, t, 'phone', false), phoneAmt: k.some(q => q.phoneAmt !== undefined) ? keyed(k, t, 'phoneAmt') : undefined, armOut: keyed(k, t, 'armOut', 0),
+    carry: !!stepKey(k, t, 'carry', false), phone: !!stepKey(k, t, 'phone', false), phoneAmt: k.some(q => q.phoneAmt !== undefined) ? keyed(k, t, 'phoneAmt') : undefined, armOut: keyed(k, t, 'armOut', 0), armOutL: keyed(k, t, 'armOutL', 0),
     expr: stepKey(k, t, 'expr', 'neutral'), ...extra
   };
 }
@@ -519,7 +568,7 @@ window.frame = (t) => {
   reveal.visible = EP.reveal !== undefined && t >= EP.reveal;
   if (reveal.visible) { revealRingMat.color.copy(col); revealRingMat.emissive.copy(col); revealRingMat.emissiveIntensity = ringMat.emissiveIntensity; reveal.userData.rl.color.copy(col); reveal.userData.rl.intensity = 5 * lvl; }
   hallFollow.position.set(jp.x, 2.3, jp.z); hallFollow.intensity = 10 * hl * flk * ss((7.8 - jp.z) / 1.2);
-  updateRain(t); updateDust(t); setCamera(t);
+  updateRain(t); updateDust(t); updateLily(t); setCamera(t);
   // fades
   let f = 1; if (t < 0.5) f = t / 0.5; const fo = EP.fadeOut || (DUR - 3.2); if (t > fo) f *= Math.max(0, 1 - (t - fo) / 0.7);
   FX.uniforms.fade.value = f; FX.uniforms.time.value = t;

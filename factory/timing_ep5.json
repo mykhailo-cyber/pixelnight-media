@@ -1,0 +1,156 @@
+{
+ "events": [
+  {
+   "line": 0,
+   "spk": "JACK",
+   "text": "How am I back in the room?",
+   "start": 0.5,
+   "end": 2.1853333333333333
+  },
+  {
+   "line": 1,
+   "spk": "NOVA",
+   "text": "The hallway only goes one way, Jack.",
+   "start": 2.6853333333333333,
+   "end": 5.854
+  },
+  {
+   "line": 2,
+   "spk": "JACK",
+   "text": "Why is your ring still red?",
+   "start": 6.404,
+   "end": 8.174666666666667
+  },
+  {
+   "line": 3,
+   "spk": "NOVA",
+   "text": "Look at the box by the door.",
+   "start": 8.574666666666667,
+   "end": 10.548666666666668
+  },
+  {
+   "line": 4,
+   "spk": "JACK",
+   "text": "Lily.",
+   "start": 11.198666666666666,
+   "end": 11.924
+  },
+  {
+   "line": 4,
+   "spk": "JACK",
+   "text": "It says Lily.",
+   "start": 12.043999999999999,
+   "end": 13.217333333333332
+  },
+  {
+   "line": 5,
+   "spk": "NOVA",
+   "text": "Open it.",
+   "start": 13.717333333333332,
+   "end": 14.880666666666666
+  },
+  {
+   "line": 6,
+   "spk": "JACK",
+   "text": "Tapes.",
+   "start": 15.330666666666666,
+   "end": 16.034666666666666
+  },
+  {
+   "line": 6,
+   "spk": "JACK",
+   "text": "So many tapes.",
+   "start": 16.154666666666667,
+   "end": 17.37066666666667
+  },
+  {
+   "line": 7,
+   "spk": "JACK",
+   "text": "And a note.",
+   "start": 17.87066666666667,
+   "end": 18.89466666666667
+  },
+  {
+   "line": 8,
+   "spk": "JACK",
+   "text": "Nova is me.",
+   "start": 19.794666666666668,
+   "end": 20.925333333333334
+  },
+  {
+   "line": 8,
+   "spk": "JACK",
+   "text": "Or not me?",
+   "start": 21.045333333333335,
+   "end": 22.240000000000002
+  },
+  {
+   "line": 9,
+   "spk": "JACK",
+   "text": "Nova... what is this?",
+   "start": 22.94,
+   "end": 24.369333333333334
+  },
+  {
+   "line": 10,
+   "spk": "NOVA",
+   "text": "Turn it over.",
+   "start": 24.869333333333334,
+   "end": 26.246
+  },
+  {
+   "line": 11,
+   "spk": "JACK",
+   "text": "Don't let her talk to you.",
+   "start": 27.195999999999998,
+   "end": 28.796
+  },
+  {
+   "line": 12,
+   "spk": "JACK",
+   "text": "Who is she?",
+   "start": 29.296,
+   "end": 30.384
+  },
+  {
+   "line": 13,
+   "spk": "NOVA",
+   "text": "Jack.",
+   "start": 31.184,
+   "end": 32.198
+  },
+  {
+   "line": 13,
+   "spk": "NOVA",
+   "text": "Look at me.",
+   "start": 32.368,
+   "end": 33.659333333333336
+  }
+ ],
+ "sfx": [
+  {
+   "name": "rip",
+   "t": 15.130666666666665
+  },
+  {
+   "name": "paper",
+   "t": 18.794666666666668
+  },
+  {
+   "name": "stinger",
+   "t": 33.809333333333335
+  }
+ ],
+ "total": 38.909333333333336,
+ "steps": [
+  {
+   "t": 10.799,
+   "g": 1
+  },
+  {
+   "t": 11.168,
+   "g": 1
+  }
+ ],
+ "Te": 8.0
+}
