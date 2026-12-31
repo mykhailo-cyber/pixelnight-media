@@ -1,0 +1,32 @@
+[
+ {
+  "t": 7.281,
+  "what": "Nova ring red -> yellow; voice changes from Nova to Lily",
+  "cause": "Nova line: My name is Lily"
+ },
+ {
+  "t": 16.493,
+  "what": "Jack walks from the box to Nova (note stays in left hand, phone+flashlight in right)",
+  "cause": "Lily: Please. Switch me off."
+ },
+ {
+  "t": 25.461,
+  "what": "POWER CUT: ceiling lamp + hallway lamps OFF, Nova ring OFF (Lily cut off mid-word)",
+  "cause": "sfx power-down; Lily: He is right behind-"
+ },
+ {
+  "t": 25.461,
+  "what": "Mr. Grey appears in the doorway (white eyes) in the sudden dark",
+  "cause": "lights cut (sfx power-down); Jack: Mr. Grey? / Lily: right behind-"
+ },
+ {
+  "t": 25.811,
+  "what": "Jack turns toward Grey",
+  "cause": "Grey appears in dark + power sfx"
+ },
+ {
+  "t": 28.297,
+  "what": "Stinger on Grey: She talks too much.",
+  "cause": "Grey line end"
+ }
+]

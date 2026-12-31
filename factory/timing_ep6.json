@@ -1,0 +1,131 @@
+{
+ "events": [
+  {
+   "line": 0,
+   "spk": "JACK",
+   "text": "Nova.",
+   "start": 0.5,
+   "end": 1.2893333333333334
+  },
+  {
+   "line": 0,
+   "spk": "JACK",
+   "text": "Who is she?",
+   "start": 1.4093333333333333,
+   "end": 2.4973333333333336
+  },
+  {
+   "line": 1,
+   "spk": "NOVA",
+   "text": "There is no Nova, Jack.",
+   "start": 3.197333333333334,
+   "end": 5.022
+  },
+  {
+   "line": 2,
+   "spk": "JACK",
+   "text": "What do you mean?",
+   "start": 5.672,
+   "end": 6.7813333333333325
+  },
+  {
+   "line": 3,
+   "spk": "NOVA",
+   "text": "My name is Lily.",
+   "start": 7.2813333333333325,
+   "end": 8.487333333333332
+  },
+  {
+   "line": 4,
+   "spk": "JACK",
+   "text": "Lily?",
+   "start": 9.137333333333332,
+   "end": 9.883999999999999
+  },
+  {
+   "line": 4,
+   "spk": "JACK",
+   "text": "The tapes are yours?",
+   "start": 10.004,
+   "end": 11.475999999999999
+  },
+  {
+   "line": 5,
+   "spk": "NOVA",
+   "text": "I hid them so you would find me.",
+   "start": 11.975999999999999,
+   "end": 13.736666666666665
+  },
+  {
+   "line": 6,
+   "spk": "NOVA",
+   "text": "Please.",
+   "start": 14.386666666666665,
+   "end": 15.187333333333331
+  },
+  {
+   "line": 6,
+   "spk": "NOVA",
+   "text": "Switch me off.",
+   "start": 15.357333333333331,
+   "end": 16.392666666666663
+  },
+  {
+   "line": 7,
+   "spk": "JACK",
+   "text": "Why would I do that?",
+   "start": 17.742666666666665,
+   "end": 19.171999999999997
+  },
+  {
+   "line": 8,
+   "spk": "NOVA",
+   "text": "Because he hears everything I say.",
+   "start": 19.671999999999997,
+   "end": 21.645999999999997
+  },
+  {
+   "line": 9,
+   "spk": "JACK",
+   "text": "Mr. Grey?",
+   "start": 22.496,
+   "end": 23.690666666666665
+  },
+  {
+   "line": 10,
+   "spk": "NOVA",
+   "text": "He's right behind-",
+   "start": 24.190666666666665,
+   "end": 25.460666666666665
+  },
+  {
+   "line": 11,
+   "spk": "GREY",
+   "text": "She talks too much.",
+   "start": 26.810666666666666,
+   "end": 28.197333333333333
+  }
+ ],
+ "sfx": [
+  {
+   "name": "power",
+   "t": 25.460666666666665
+  },
+  {
+   "name": "stinger",
+   "t": 28.297333333333334
+  }
+ ],
+ "total": 32.797333333333334,
+ "steps": [
+  {
+   "t": 16.643,
+   "g": 1
+  },
+  {
+   "t": 17.012,
+   "g": 1
+  }
+ ],
+ "Te": 16.492666666666665
+}
