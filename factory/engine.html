@@ -130,8 +130,9 @@ BX(set, 2.2, 2.8, 0.2, endMat, -1.6, 1.4, 7.5); BX(set, 2.2, 2.8, 0.2, endMat, 1
 for (const x of [-0.47, 0.47]) BX(set, 0.06, 2.1, 0.26, mat(0x3c2c28, 0.6), x, 1.05, 7.5);
 BX(set, 1.0, 0.06, 0.26, mat(0x3c2c28, 0.6), 0, 2.1, 7.5);
 // open door leaf (hinge -0.45), swung ~ -1.65 into hallway side
+let doorHinge = null;
 {
-  const hinge = new THREE.Group(); hinge.position.set(-0.45, 0, 7.5); hinge.rotation.y = -1.65; set.add(hinge);
+  const hinge = new THREE.Group(); hinge.position.set(-0.45, 0, 7.5); hinge.rotation.y = -1.65; set.add(hinge); doorHinge = hinge;
   RB(hinge, 0.9, 2.1, 0.06, mat(0x4c3630, 0.6), 0.45, 1.05, 0, 0.01);
   RB(hinge, 0.74, 1.9, 0.02, mat(0x5a4038, 0.6), 0.45, 1.05, -0.035, 0.01);
   BX(hinge, 0.06, 0.06, 0.06, mat(0xe0c070, 0.25, 0.9), 0.78, 1.0, -0.06);
@@ -280,6 +281,19 @@ const novaRing = new THREE.Mesh(new THREE.CylinderGeometry(0.0795, 0.0795, 0.016
 const ringLight = new THREE.PointLight(0x3caaff, 2, 5, 1.6); ringLight.position.set(2.0, 1.05, 9.9); scene.add(ringLight);
 const novaGlow = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.012, 40), new THREE.MeshBasicMaterial({ color: 0x3caaff, transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false }));
 novaGlow.position.set(2.0, 0.772, 10.0); scene.add(novaGlow);
+// ---- ep7 props (only when EP.e7): hinged lid on Nova's top, battery well + cell (pulled out by Jack)
+const E7 = EP.e7; let lidPivot = null, wellM = null, cellG = null, cellLedMat = null, cellLight = null;
+if (E7) {
+  lidPivot = new THREE.Group(); lidPivot.position.set(0.075, 0.232, 0); nova.add(lidPivot);
+  nova.remove(novaTop); novaTop.position.set(-0.075, 0, 0); lidPivot.add(novaTop);
+  wellM = new THREE.Mesh(new THREE.CircleGeometry(0.05, 28), new THREE.MeshBasicMaterial({ color: 0x06070a })); wellM.rotation.x = -Math.PI / 2; wellM.position.set(0, 0.2225, 0); wellM.visible = false; nova.add(wellM);
+  cellG = new THREE.Group(); cellG.visible = false; scene.add(cellG);
+  const cb = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.075, 24), mat(0x9aa0ac, 0.35, 0.8)); cellG.add(cb);
+  cellLedMat = new THREE.MeshStandardMaterial({ color: 0x40ff90, emissive: 0x40ff90, emissiveIntensity: 2 });
+  const cl = new THREE.Mesh(new THREE.CylinderGeometry(0.0292, 0.0292, 0.014, 24), cellLedMat); cl.position.y = 0.012; cellG.add(cl);
+  const ct = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.01, 16), mat(0xd0d4dc, 0.3, 0.9)); ct.position.y = 0.042; cellG.add(ct);
+  cellLight = new THREE.PointLight(0x50ff90, 0, 2.2, 1.6); scene.add(cellLight);
+}
 
 // ---------------------------------------------------------------- humans
 function makeHuman(o) {
@@ -439,7 +453,23 @@ function updateLily(t) {
     jack.g.updateMatrixWorld(true); const v = new THREE.Vector3(); jack.arms[0].hand.getWorldPosition(v);
     noteH.position.set(v.x + Math.sin(J.yaw) * 0.2, v.y + 0.1, v.z + Math.cos(J.yaw) * 0.2);
     const fl = ss((t - LILY.flip) / 0.35); noteH.rotation.set(0, J.yaw + Math.PI * fl, 0);
+    if (LILY.put !== undefined && t >= LILY.put - 0.3) {
+      const pu = ss((t - (LILY.put - 0.3)) / 0.3), D = LILY.desk || [1.8, 0.768, 9.55];
+      noteH.position.set(noteH.position.x + (D[0] - noteH.position.x) * pu, noteH.position.y + (D[1] - noteH.position.y) * pu, noteH.position.z + (D[2] - noteH.position.z) * pu);
+      noteH.rotation.set(-Math.PI / 2 * pu, (J.yaw + Math.PI * fl) * (1 - pu), 0.35 * pu);
+    }
   }
+}
+
+function updateE7(t) {
+  if (!E7) return;
+  const o = ss((t - E7.lid) / 0.3); lidPivot.rotation.z = -1.9 * o; wellM.visible = t >= E7.lid;
+  cellG.visible = t >= E7.lid + 0.05;
+  const base = new THREE.Vector3(2.0, 0.765 + 0.245, 10.0);
+  jack.g.updateMatrixWorld(true); const hv = new THREE.Vector3(); jack.arms[0].hand.getWorldPosition(hv); hv.y += 0.02;
+  const pu = ss((t - E7.pull) / 0.35); const pos = base.clone().lerp(hv, pu); pos.y += 0.05 * Math.sin(Math.PI * Math.min(1, pu)) ;
+  cellG.position.copy(pos);
+  const led = keyed(EP.cellLed, t, 'v', 1); cellLedMat.emissiveIntensity = 2.4 * led; cellLight.intensity = 0.8 * led * (cellG.visible ? 1 : 0); cellLight.position.copy(pos).add(new THREE.Vector3(-0.04, 0.05, 0));
 }
 
 // ---------------------------------------------------------------- lights
@@ -514,7 +544,7 @@ for (const e of EP.events) {
   const ws = e.text.replace('...', '…').split(/\s+/); const tot = ws.reduce((a, w) => a + w.length + 3, 0); let t0 = e.start; const span = Math.max(0.3, e.end - e.start);
   ws.forEach(w => { const dt = span * (w.length + 3) / tot; SUBW.push({ s: t0, e: t0 + dt, w, spk: e.spk, ev: e }); t0 += dt; });
 }
-const SPKCOL = { JACK: '#ffffff', NOVA: '#78d7ff', NOVAJ: '#78d7ff', GREY: '#ffaa78' }, SPKNAME = { JACK: 'JACK', NOVA: 'NOVA (AI)', NOVAJ: 'NOVA (AI)', GREY: 'MR. GREY' };
+const SPKCOL = { JACK: '#ffffff', NOVA: '#78d7ff', NOVAJ: '#78d7ff', GREY: '#ffaa78', UNK: '#ff7a7a', LILYV: '#78d7ff' }, SPKNAME = { JACK: 'JACK', NOVA: 'NOVA (AI)', NOVAJ: 'NOVA (AI)', GREY: 'MR. GREY', UNK: '???', LILYV: 'LILY' };
 const subEl = document.getElementById('sub'), spkEl = document.getElementById('spk'), endEl = document.getElementById('end'), barEl = document.getElementById('bar'), tagEl = document.getElementById('tag');
 tagEl.textContent = EP.title; endEl.querySelector('.big').textContent = EP.next;
 subEl.style.top = (1330 * SC) + 'px'; spkEl.style.top = (1262 * SC) + 'px';
@@ -551,7 +581,7 @@ window.frame = (t) => {
   flash.visible = true; cone.visible = true; phoneG.visible = true;
   // Nova ring
   const rk = EP.ring; const col = new THREE.Color(stepKey(rk, t, 'color', '#3caaff'));
-  let lvl = keyed(rk, t, 'level', 0.5); if (spk === 'NOVA' || spk === 'NOVAJ') lvl += 0.35 * env + 0.15;
+  let lvl = keyed(rk, t, 'level', 0.5); if (spk === 'NOVA' || spk === 'NOVAJ') lvl += 0.35 * env + 0.15; lvl *= (EP.ringK ?? 1);
   const fl = (stepKey(rk, t, 'flicker', 0) && (Math.floor(t * 18) % 4 === 0)) ? 0.35 : 1;
   lvl *= fl; ringMat.color.copy(col); ringMat.emissive.copy(col); ringMat.emissiveIntensity = 0.2 + 3.2 * lvl;
   ringLight.color.copy(col); ringLight.intensity = 3.2 * lvl; novaGlow.material.color.copy(col); novaGlow.material.opacity = 0.05 + 0.22 * lvl;
@@ -568,7 +598,9 @@ window.frame = (t) => {
   reveal.visible = EP.reveal !== undefined && t >= EP.reveal;
   if (reveal.visible) { revealRingMat.color.copy(col); revealRingMat.emissive.copy(col); revealRingMat.emissiveIntensity = ringMat.emissiveIntensity; reveal.userData.rl.color.copy(col); reveal.userData.rl.intensity = 5 * lvl; }
   hallFollow.position.set(jp.x, 2.3, jp.z); hallFollow.intensity = 10 * hl * flk * ss((7.8 - jp.z) / 1.2);
-  updateRain(t); updateDust(t); updateLily(t); setCamera(t);
+  if (EP.greyEye) { const v = keyed(EP.greyEye, t, 'v', 1); grey.eyes.forEach(e => { e.white.material.emissiveIntensity = 1.5 * v; e.white.material.color.setScalar(0.12 + 0.88 * v); }); }
+  if (EP.door && doorHinge) { const u = Math.min(1, Math.max(0, (t - EP.door.t0) / EP.door.dur)); let ry = -1.65 * (1 - u * u); if (u >= 1) for (const k of (EP.door.knocks || [])) if (t >= k && t < k + 0.25) ry += Math.exp(-(t - k) * 22) * Math.sin((t - k) * 75) * 0.014; doorHinge.rotation.y = ry; }
+  updateRain(t); updateDust(t); updateLily(t); updateE7(t); setCamera(t);
   // fades
   let f = 1; if (t < 0.5) f = t / 0.5; const fo = EP.fadeOut || (DUR - 3.2); if (t > fo) f *= Math.max(0, 1 - (t - fo) / 0.7);
   FX.uniforms.fade.value = f; FX.uniforms.time.value = t;
@@ -578,5 +610,6 @@ window.frame = (t) => {
   const e0 = DUR - 2.9; if (t >= e0) { const a = Math.min(1, (t - e0) / 0.5); endEl.style.opacity = a; endEl.style.transform = `scale(${0.92 + 0.08 * a})`; } else endEl.style.opacity = 0;
   return true;
 };
+window.__dbg = { jack, grey, nova, cellG: () => cellG };
 window.ready = true;
 </script></body></html>

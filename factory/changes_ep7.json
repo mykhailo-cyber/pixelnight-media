@@ -1,0 +1,67 @@
+[
+ {
+  "t": 3.547,
+  "what": "Jack turns away from Grey and walks to the desk (phone+flashlight in right hand)",
+  "cause": "Jack: No."
+ },
+ {
+  "t": 2.043,
+  "what": "Grey starts creeping forward from the doorway (eyes already lit since ep6)",
+  "cause": "Grey: Give her to me, Jack. (line end)"
+ },
+ {
+  "t": 5.097,
+  "what": "Note leaves Jack's left hand, laid flat on the desk (frees the hand for the speaker)",
+  "cause": "Jack reaches the desk; Jack: Lily? Are you still there?"
+ },
+ {
+  "t": 8.167,
+  "what": "Nova lid hinges open, battery cell + green LED appear (cell LED is the only new light)",
+  "cause": "Jack: There is a battery? (Jack opens the lid)"
+ },
+ {
+  "t": 9.167,
+  "what": "Nova ring ON, dim yellow (runs on the battery; ring was dead since ep6 power cut)",
+  "cause": "battery cell LED visible in frame; Jack line end"
+ },
+ {
+  "t": 18.155,
+  "what": "Grey lunges toward Jack, left arm reaching",
+  "cause": "Grey: Jack, don't-"
+ },
+ {
+  "t": 19.193,
+  "what": "Jack pulls the battery cell: Nova ring OFF, cell LED OFF (cell now in Jack's left hand)",
+  "cause": "Grey lunges: Jack, don't- (line end); Lily: Pull it out"
+ },
+ {
+  "t": 19.243,
+  "what": "Grey's eyes go dark, he freezes mid-lunge, head drops (loses power)",
+  "cause": "cell pulled out (sfx pull)"
+ },
+ {
+  "t": 20.173,
+  "what": "Apartment door swings shut and slams (door leaf 1.65 rad -> 0)",
+  "cause": "Grey goes fully limp, head dropped (just after the pull); sfx slam"
+ },
+ {
+  "t": 20.393,
+  "what": "sfx slam",
+  "cause": "door closes"
+ },
+ {
+  "t": 23.416,
+  "what": "Three knocks from the hallway side of the closed door",
+  "cause": "Jack: Who closed it? (line end)"
+ },
+ {
+  "t": 25.116,
+  "what": "Unseen voice behind the door (Jack's own voice): Jack. Let me in.",
+  "cause": "knocks on the door"
+ },
+ {
+  "t": 27.293,
+  "what": "Stinger",
+  "cause": "voice line end"
+ }
+]
