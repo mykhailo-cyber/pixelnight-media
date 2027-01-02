@@ -1,0 +1,72 @@
+[
+ {
+  "t": 3.561,
+  "what": "Door shudders under one knock from the hallway (door stays closed)",
+  "cause": "UNK (Jack's voice behind the door): It's freezing out here."
+ },
+ {
+  "t": 6.253,
+  "what": "Battery cell leaves Jack's left hand, laid on the desk beside Nova (frees his hand)",
+  "cause": "Jack: Stay here, Lily."
+ },
+ {
+  "t": 7.0,
+  "what": "Jack turns from Nova and walks to the window (phone+flashlight in right hand)",
+  "cause": "Jack: Stay here, Lily. (line end); next line: Then the window."
+ },
+ {
+  "t": 9.907,
+  "what": "Jack taps the window glass: flat cardboard thud",
+  "cause": "Jack: Then the window."
+ },
+ {
+  "t": 10.407,
+  "what": "Second tap, same flat thud",
+  "cause": "first tap"
+ },
+ {
+  "t": 13.967,
+  "what": "City picture peels off the window frame and falls away into darkness; painted rain stops",
+  "cause": "Jack: It's paper. (pulls the picture)"
+ },
+ {
+  "t": 14.067,
+  "what": "Moonlight goes out (the moon was part of the picture); only Jack's flashlight + faint fill remain",
+  "cause": "picture peeled off the window"
+ },
+ {
+  "t": 17.599,
+  "what": "Three knocks from BELOW the floor",
+  "cause": "Jack: A picture. The whole city. (line end, silence)"
+ },
+ {
+  "t": 17.649,
+  "what": "Jack walks from the window to the floor plank (by the bookshelf), flashlight down",
+  "cause": "knocks from under the floor"
+ },
+ {
+  "t": 20.727,
+  "what": "Loose floor plank trembles",
+  "cause": "Jack: Something's under the floor. (line end)"
+ },
+ {
+  "t": 21.227,
+  "what": "Floor plank swings open (pushed from below); warm street light streams up, rain visible below",
+  "cause": "knocks from below, plank trembling; Jack: Something's under the floor."
+ },
+ {
+  "t": 21.627,
+  "what": "Figure in green hoodie on the street below raises a phone light toward the hole",
+  "cause": "plank open, light from below"
+ },
+ {
+  "t": 22.127,
+  "what": "Voice from below (Jack's own voice): Jack. Don't let me in.",
+  "cause": "plank open, figure looks up"
+ },
+ {
+  "t": 24.411,
+  "what": "Stinger",
+  "cause": "voice line end"
+ }
+]
