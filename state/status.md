@@ -9,6 +9,7 @@
 - Next: ep9 (STORY_BIBLE: Grey tells he was a tenant once, gives Jack a choice). Slot after ep8: 4 Jan 18:00 Kyiv.
 - Windsor YouTube read quota (daily) was exhausted again on 31 Dec: retention/avg view duration still not collected (public views via vidIQ: ep3 120, ep4 6 after 9 h). Retry when the run is after 08:00 UTC.
 - Format proposal (1 Jan, Windsor): views 149 / 285 / 124 / 54 (ep4) / 50 (ep5); avg view 16-22 s (28-32%). Falling despite shorter runtime and visual hooks. If still flat by ~9-13 Jan: (1) cut to 20-25 s with the cliffhanger by ~18 s, (2) first frame = the most shocking image, no fade-in, (3) try publishing at a different hour (e.g. 12:00 or 21:00 Kyiv), (4) title with a question/number. Old note: views are flat/falling (147 / 280 / 109). If no growth by ~9-13 Jan, propose format change (e.g. even shorter 25-30 s episodes, stronger first-2-second visual hook, upload at a different hour).
+- ep8 upload: pushed (raw URL returns 200, 5.2 MB). Windsor upload BLOCKED at 03:3x UTC 2 Jan (1 upload/day limit; ep7 was the upload of the current Pacific day). Retry after 08:00 UTC with title "The city outside my window is a picture | ECHO Part 8", private, publish_at 2027-01-03T18:00:00+02:00.
 ## Pending manual action
 - потрібно поставити AI=Так у Studio для відео 7Lmx4E1fcVc (ep7)
 - після завантаження ep6: потрібно поставити AI=Так у Studio для відео 5kLUAPMAhBU (ep6)
